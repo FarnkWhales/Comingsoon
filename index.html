@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whales Caplital Coming Soon |Web3 Finance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=2832&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                rgba(10, 10, 15, 0.95) 0%, 
+                rgba(10, 10, 15, 0.85) 50%, 
+                rgba(10, 10, 15, 0.95) 100%);
+            z-index: 0;
+        }
+
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: clamp(2rem, 5vh, 4rem);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+         .soon {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: clamp(2rem, 5vh, 4rem);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+
+        .hero-headline {
+            font-size: clamp(2rem, 6vw, 6rem);
+            font-weight: 200;
+            letter-spacing: -0.02em;
+            margin-bottom: clamp(1rem, 3vh, 1.5rem);
+            background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.3s forwards;
+            padding: 0 1rem;
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+
+        .hero-subheadline {
+            font-size: clamp(0.875rem, 1.8vw, 1.25rem);
+            font-weight: 300;
+            max-width: 90%;
+            margin: 0 auto 1.5rem;
+            color: #a0a0b0;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.6s forwards;
+            padding: 0 1rem;
+        }
+
+        .countdown {
+            display: flex;
+            gap: clamp(1rem, 3vw, 2.5rem);
+            justify-content: center;
+            margin: 0 auto clamp(2rem, 4vh, 3rem);
+            opacity: 0;
+            animation: fadeIn 1s ease 0.75s forwards;
+            flex-wrap: nowrap;
+            padding: 0 1rem;
+            max-width: 100%;
+        }
+
+        .countdown-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .countdown-circle {
+            position: relative;
+            width: clamp(60px, 12vw, 100px);
+            height: clamp(60px, 12vw, 100px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .countdown-circle svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .countdown-circle-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 4;
+        }
+
+        .countdown-circle-progress {
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .countdown-item:nth-child(1) .countdown-circle-progress {
+            stroke: url(#gradient1);
+        }
+
+        .countdown-item:nth-child(2) .countdown-circle-progress {
+            stroke: url(#gradient2);
+        }
+
+        .countdown-item:nth-child(3) .countdown-circle-progress {
+            stroke: url(#gradient3);
+        }
+
+        .countdown-item:nth-child(4) .countdown-circle-progress {
+            stroke: url(#gradient4);
+        }
+
+        .countdown-number {
+            font-size: clamp(1.25rem, 2.5vw, 2rem);
+            font-weight: 300;
+            color: #ffffff;
+            display: block;
+            line-height: 1;
+            z-index: 1;
+        }
+
+        .countdown-label {
+            font-size: clamp(0.625rem, 1.2vw, 0.75rem);
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-top: clamp(0.5rem, 1vh, 0.75rem);
+            z-index: 1;
+        }
+
+        /* Tablet breakpoint */
+        @media (min-width: 640px) {
+            .countdown {
+                gap: clamp(1.5rem, 4vw, 3rem);
+            }
+
+            .countdown-circle {
+                width: clamp(90px, 15vw, 120px);
+                height: clamp(90px, 15vw, 120px);
+            }
+
+            .countdown-circle-bg,
+            .countdown-circle-progress {
+                stroke-width: 6;
+            }
+
+            .countdown-number {
+                font-size: clamp(1.5rem, 3vw, 2.25rem);
+            }
+        }
+
+        /* Desktop breakpoint */
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .countdown {
+                gap: 3rem;
+            }
+
+            .countdown-circle {
+                width: 140px;
+                height: 140px;
+            }
+
+            .countdown-circle-bg,
+            .countdown-circle-progress {
+                stroke-width: 8;
+            }
+
+            .countdown-number {
+                font-size: 2.5rem;
+            }
+
+            .countdown-label {
+                font-size: 0.75rem;
+                margin-top: 1rem;
+            }
+
+            .hero-subheadline {
+                max-width: 800px;
+                line-height: 1.8;
+            }
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #8b5cf6;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: clamp(2.5rem, 5vh, 4rem);
+            opacity: 0;
+            animation: fadeIn 1s ease 0.9s forwards;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2.5rem);
+            font-size: clamp(0.875rem, 1.8vw, 1rem);
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.05em;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+            color: white;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .badges {
+            display: flex;
+            gap: clamp(1rem, 3vw, 2rem);
+            font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+            color: #6b7280;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.2s forwards;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0 1rem;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            border-radius: 50%;
+        }
+
+        /* About Section */
+        .about {
+            padding: clamp(3rem, 8vh, 6rem) 0;
+            text-align: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: clamp(2rem, 4vw, 3rem);
+            backdrop-filter: blur(20px);
+            transition: all 0.5s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .about-text {
+            font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+            font-weight: 300;
+            color: #d1d5db;
+            line-height: 1.7;
+        }
+
+        /* Features Section */
+        .features {
+            padding: clamp(3rem, 8vh, 6rem) 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 200;
+            margin-bottom: clamp(2.5rem, 5vh, 4rem);
+            letter-spacing: 0.05em;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: clamp(1.5rem, 3vw, 2rem);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5));
+        }
+
+        .feature-title {
+            font-size: clamp(1.125rem, 2vw, 1.25rem);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            font-size: clamp(0.875rem, 1.5vw, 0.9rem);
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        /* Signup Section */
+        .signup {
+            padding: clamp(3rem, 8vh, 6rem) 0;
+            text-align: center;
+        }
+
+        .signup-form {
+            max-width: 500px;
+            margin: 0 auto clamp(2rem, 4vh, 3rem);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+
+        .email-input {
+            flex: 1;
+            min-width: min(100%, 250px);
+            padding: clamp(0.875rem, 2vw, 1rem) clamp(1.25rem, 3vw, 1.5rem);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: clamp(0.875rem, 1.8vw, 1rem);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+
+        .email-input::placeholder {
+            color: #6b7280;
+        }
+
+        .socials {
+            display: flex;
+            gap: clamp(1rem, 2vw, 1.5rem);
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: clamp(45px, 8vw, 50px);
+            height: clamp(45px, 8vw, 50px);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+        }
+
+        .social-link:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            padding: clamp(2rem, 4vh, 3rem) 0;
+            text-align: center;
+            color: #6b7280;
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes breathe {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(139, 92, 246, 0.5);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (min-width: 1440px) {
+            .hero-headline {
+                font-size: 7rem;
+            }
+
+            .countdown-circle {
+                width: 160px;
+                height: 160px;
+            }
+
+            .countdown-number {
+                font-size: 3rem;
+            }
+
+            .about-text {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-container">
+        <canvas id="particles"></canvas>
+    </div>
+
+    <div class="content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="logo">Whales capital</div>
+                <h1 class="hero-headline" id="typing-headline"></h1>
+                <p class="hero-subheadline">
+                <div class="soon">Coming Soon</div>
+                </p>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-circle">
+                            <svg viewBox="0 0 80 80">
+                                <defs>
+                                    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ec4899;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                                    </linearGradient>
+                                    <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                    </linearGradient>
+                                    <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#6366f1;stop-opacity:1" />
+                                    </linearGradient>
+                                    <linearGradient id="gradient4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="countdown-circle-bg" cx="40" cy="40" r="34"/>
+                                <circle class="countdown-circle-progress" cx="40" cy="40" r="34" id="circle-days"/>
+                            </svg>
+                            <span class="countdown-number" id="days">00</span>
+                        </div>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-circle">
+                            <svg viewBox="0 0 80 80">
+                                <circle class="countdown-circle-bg" cx="40" cy="40" r="34"/>
+                                <circle class="countdown-circle-progress" cx="40" cy="40" r="34" id="circle-hours"/>
+                            </svg>
+                            <span class="countdown-number" id="hours">00</span>
+                        </div>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-circle">
+                            <svg viewBox="0 0 80 80">
+                                <circle class="countdown-circle-bg" cx="40" cy="40" r="34"/>
+                                <circle class="countdown-circle-progress" cx="40" cy="40" r="34" id="circle-minutes"/>
+                            </svg>
+                            <span class="countdown-number" id="minutes">00</span>
+                        </div>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-circle">
+                            <svg viewBox="0 0 80 80">
+                                <circle class="countdown-circle-bg" cx="40" cy="40" r="34"/>
+                                <circle class="countdown-circle-progress" cx="40" cy="40" r="34" id="circle-seconds"/>
+                            </svg>
+                            <span class="countdown-number" id="seconds">00</span>
+                        </div>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary">Get Early Access</button>
+                    <button class="btn btn-secondary">Join Waitlist</button>
+                </div>
+                <div class="badges">
+                    <div class="badge">Powered by Blockchain</div>
+                    <div class="badge">DeFi Liquidity Engine</div>
+                    <div class="badge">Institutional Security</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about">
+            <div class="container">
+                <div class="glass-card">
+                    <p class="about-text">
+                        Engineered for traders, institutions, blockchain ecosystems, and serious digital asset holders.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Built for the Future</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title">Real-time Liquidity</h3>
+                        <p class="feature-desc">Instant access to deep liquidity pools across multiple chains</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏛️</div>
+                        <h3 class="feature-title">Institutional-Grade Yield</h3>
+                        <p class="feature-desc">Professional-level returns with risk-managed strategies</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💎</div>
+                        <h3 class="feature-title">Tokenized Digital Banking</h3>
+                        <p class="feature-desc">Traditional finance meets blockchain innovation</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔐</div>
+                        <h3 class="feature-title">Non-custodial Ownership</h3>
+                        <p class="feature-desc">Your keys, your assets, complete control</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3 class="feature-title">Cross-chain Assets</h3>
+                        <p class="feature-desc">Seamless integration across blockchain ecosystems</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signup Section -->
+        <section class="signup">
+            <div class="container">
+                <h2 class="section-title">Be Among the First</h2>
+                <form class="signup-form" onsubmit="return handleSubmit(event)">
+                    <input 
+                        type="email" 
+                        class="email-input" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <button type="submit" class="btn btn-primary">Notify Me</button>
+                </form>
+                <div class="socials">
+                    <a href="#" class="social-link" title="Discord">💬</a>
+                    <a href="#" class="social-link" title="Twitter/X">𝕏</a>
+                    <a href="#" class="social-link" title="Telegram">✈️</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2025 Whales Capital Finance. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Particle animation
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let w, h;
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * w;
+                this.y = Math.random() * h;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > w) this.vx *= -1;
+                if (this.y < 0 || this.y > h) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(139, 92, 246, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            resize();
+            particles = [];
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(10, 10, 15, 0.1)';
+            ctx.fillRect(0, 0, w, h);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Draw connections
+            particles.forEach((p1, i) => {
+                particles.slice(i + 1).forEach(p2 => {
+                    const dx = p1.x - p2.x;
+                    const dy = p1.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 150) {
+                        ctx.strokeStyle = `rgba(139, 92, 246, ${0.2 * (1 - dist / 150)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                });
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        init();
+        animate();
+
+        // Typing Effect for Headline (Looping)
+        const headlineText = "The Future of Web3 Liquidity Financing.";
+        const headlineElement = document.getElementById('typing-headline');
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeHeadline() {
+            if (!isDeleting && charIndex < headlineText.length) {
+                headlineElement.textContent = headlineText.substring(0, charIndex + 1);
+                charIndex++;
+                setTimeout(typeHeadline, 80);
+            } else if (!isDeleting && charIndex === headlineText.length) {
+                setTimeout(() => {
+                    isDeleting = true;
+                    typeHeadline();
+                }, 3000); // Pause before deleting
+            } else if (isDeleting && charIndex > 0) {
+                headlineElement.textContent = headlineText.substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(typeHeadline, 50);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                setTimeout(typeHeadline, 500); // Pause before retyping
+            }
+        }
+
+        setTimeout(typeHeadline, 1000);
+
+        // Countdown Timer with Circular Progress
+        const launchDate = new Date();
+        launchDate.setDate(launchDate.getDate() + 58);
+        launchDate.setHours(0, 0, 0, 0);
+
+        const circumference = 2 * Math.PI * 34;
+
+        function setCircleProgress(circleId, percentage) {
+            const circle = document.getElementById(circleId);
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDasharray = circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Update circular progress
+            setCircleProgress('circle-days', (days / 30) * 100);
+            setCircleProgress('circle-hours', (hours / 24) * 100);
+            setCircleProgress('circle-minutes', (minutes / 60) * 100);
+            setCircleProgress('circle-seconds', (seconds / 60) * 100);
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                setCircleProgress('circle-days', 0);
+                setCircleProgress('circle-hours', 0);
+                setCircleProgress('circle-minutes', 0);
+                setCircleProgress('circle-seconds', 0);
+            }
+        }
+
+        updateCountdown();
+        const countdownInterval = setInterval(updateCountdown, 1000);
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            alert(`Thank you! We'll notify ${email} when we launch.`);
+            e.target.reset();
+            return false;
+        }
+
+        // Scroll fade-in effect
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card, .feature-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
